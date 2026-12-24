@@ -263,7 +263,7 @@ class yacimientos {
 			case 'galeria_video':
 				$row->table = $table;
 				$row->video = isset($row->video_id[0]->audiovisual) ? __WEB_BASE_URL__ . $row->video_id[0]->audiovisual : null;
-				$row->image = str_replace(['/404/','.mp4'], ['/posterframe/','.jpg'], $row->video);
+				$row->image = str_replace(['/404/','.mp4'], ['/posterframe/','.jpg'], $row->video ?? '');
 				unset($row->video_id);
 				break;
 			case 'galeria_audio':
@@ -291,9 +291,9 @@ class yacimientos {
 				$row->table = $table;
 				$row->image = (isset($row->galeria_digital[0]) && isset($row->galeria_digital[0]->imagen_identificativa_id[0]->imagen)) ? __WEB_BASE_URL__ . $row->galeria_digital[0]->imagen_identificativa_id[0]->imagen : null;
 				unset($row->galeria_digital);
-				if (strpos($row->abstract, '</p>')!==false) {
+				if (strpos($row->abstract ?? '', '</p>')!==false) {
 					$row->abstract = substr($row->abstract, 0 ,strpos($row->abstract, '</p>')+4);
-				}elseif (strpos($row->abstract, '<br>')!==false) {
+				}elseif (strpos($row->abstract ?? '', '<br>')!==false) {
 					$row->abstract = substr($row->abstract, 0 ,strpos($row->abstract, '<br>')+4);
 				}				
 				break;	

@@ -74,9 +74,9 @@
 					return $html;
 				}
 				
-				$term = stripos($menu_element->term, 'faqs')!==false
+				$term = stripos($menu_element->term ?? '', 'faqs')!==false
 					? $menu_element->term
-					: str_replace(' Bastida', '', $menu_element->term);			
+					: str_replace(' Bastida', '', $menu_element->term ?? '');			
 
 				$html .= PHP_EOL . '<li role="'.$menu_element->web_path.'">';
 				if ($menu_element->web_path==='' || $menu_element->web_path=== null) {

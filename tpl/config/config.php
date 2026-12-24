@@ -83,6 +83,13 @@ $environment = 'prod'; // pre , prod
 			session_start();
 		}
 
+	// available langs (must be defined before lang cascade set)
+		define('WEB_AR_LANGS', json_encode([
+			"lg-vlca" => "Valencià",
+			"lg-spa"  => "Castellano",
+			"lg-eng"  => "English"
+		]));
+
 	// lang cascade set
 		define('WEB_DEFAULT_LANG_CODE', 'lg-vlca');
 		if (isset($_GET['lang'])) {
@@ -93,8 +100,15 @@ $environment = 'prod'; // pre , prod
 		}else{
 			$lang = WEB_DEFAULT_LANG_CODE;
 		}
-		if (strpos($lang, 'lg-')===false) {
+		if (!is_string($lang)) {
+			$lang = WEB_DEFAULT_LANG_CODE;
+		}elseif (strpos($lang, 'lg-')===false) {
 			$lang = lang2iso3($lang);
+		}
+		// only accept available langs (lang is used in file paths and html output)
+		if (!array_key_exists($lang, json_decode(WEB_AR_LANGS, true))) {
+			$lang = WEB_DEFAULT_LANG_CODE;
+			$_SESSION['web']['lang'] = $lang;
 		}
 
 	// web_current_lang_code
@@ -104,10 +118,15 @@ $environment = 'prod'; // pre , prod
 		define('WEB_LANG_BASE_PATH', __WEB_TEMPLATE_PATH__ . '/lang/');
 
 
-
 // debug . Show / hide debug messages
-	$SHOW_DEBUG = true;
-	define('SHOW_DEBUG', $SHOW_DEBUG);
+// Tied to $environment: never run with debug on in prod (extra error
+// reporting/logging overhead and information disclosure on a live site).
+$SHOW_DEBUG = ($environment !== 'prod');
+if ($SHOW_DEBUG) {
+    error_reporting(E_ALL);
+    ini_set('display_errors', 1);
+}
+define('SHOW_DEBUG', $SHOW_DEBUG);
 
 
 
@@ -116,12 +135,6 @@ $environment = 'prod'; // pre , prod
 	define('WEB_MENU_SECTION_TIPO', 'wwwbastida1');
 	define('WEB_MENU_PARENT', 		'wwwbastida1_1');
 	define('WEB_HOME_PATH', 		'web');
-
-	define('WEB_AR_LANGS', json_encode([
-		"lg-vlca" => "Valencià",
-		"lg-spa"  => "Castellano",
-		"lg-eng"  => "English"
-	]));
 
 	define('WEB_MAP_PROVIDER_URL', '//server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}');
 

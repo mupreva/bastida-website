@@ -78,7 +78,6 @@ class page {
 	* __CONSTRUCT
 	* @param object $reference_page
 	*	Used to avoid reload know setup data in portal resolutions, etc.
-	* @return bool true
 	*/
 	public function __construct( $reference_page=false ) {
 
@@ -99,7 +98,6 @@ class page {
 				$this->status = 'initied';
 			}
 
-		return true;
 	}//end __construct()
 
 
@@ -1148,7 +1146,7 @@ class page {
 		$column_obj->offset 		= (int)$offset;
 
 
-		if ($value==='[]' || !$ar_value=json_decode($value)) {
+		if ($value==='[]' || !$ar_value=json_decode($value ?? '')) {
 			$column_obj->total_records  = 0;
 			return false;
 		}
@@ -1349,7 +1347,7 @@ class page {
 		$column_obj->offset 		= (int)$offset;
 
 
-		if ($value==='[]' || !$ar_value=json_decode($value)) {
+		if ($value==='[]' || !$ar_value=json_decode($value ?? '')) {
 			$column_obj->total_records  = 0;
 			return false;
 		}
@@ -1735,40 +1733,6 @@ class page {
 	}//end get_pagination
 
 
-
-	/**
-	* GET_CHILDREN
-	*/
-	public static function get_children($term_id, $menu_elements, $recursive=false) {
-
-		// filter menu tree for parent $term_id (and include root parent when is $term_id)
-			$items = array_filter($menu_elements,function($item) use($term_id) {
-				return ($item->parent===$term_id); //  || ($term_id===WEB_MENU_PARENT && $item->term_id===WEB_MENU_PARENT)
-			});
-
-		// sort by norder asc
-			usort($items, function($a, $b){
-				return (int)$a->norder > (int)$b->norder;
-			});
-
-		// iterate items from filter
-			if ($recursive===true) {
-
-				foreach ($items as $menu_element) {
-
-					if (!empty($menu_element->childrens)) {
-
-						// recursion
-							$childrens = self::get_children($menu_element->term_id, $menu_elements, $recursive);
-
-							$items = array_merge($items, $childrens);
-					}
-				}
-			}
-
-
-		return $items;
-	}//end get_children
 
     protected function remove_accents($str) {
         $accents = [

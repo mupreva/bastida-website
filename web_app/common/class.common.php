@@ -133,55 +133,6 @@ class common {
 
 
 	/**
-	* SETVAR
-	*/
-	public static function setVar($name,$default=false) {
-		
-		$$name = $default; 
-		if(isset($_REQUEST["$name"])) {
-			
-			$$name = $_REQUEST["$name"];
-			
-		}else if(isset($GLOBALS["$name"])) {
-			
-			$$name = $GLOBALS["$name"];	
-		}
-
-		$$name = common::safe_xss($$name);
-		
-		return $$name ;
-	}//end setVar
-
-
-
-	/**
-	* SAFE_XSS
-	* @return mixed $value
-	*/
-	public static function safe_xss($value) {
-
-		if (is_string($value)) {
-			$value = strip_tags($value,'<br><strong><em>');
-			$value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-		}	
-
-		return $value;
-	}//end safe_xss
-
-
-
-	/**
-	* GENERATE_URL
-	* @return 
-	*/
-	public static function generate_url($string) {
-		
-		return urlencode($string);
-	}//end generate_url
-
-
-
-	/**
 	* VALIDATE_AREA_NAME
 	* @return bool
 	*/
@@ -198,53 +149,6 @@ class common {
 	}//end validate_area_name
 
 
-
-	/**
-	* GET_BASE_LINKS
-	* @return string $base_links
-	*/
-	public static function get_base_links() {
-		
-		$url_path  = pathinfo($_SERVER['PHP_SELF'], PATHINFO_DIRNAME);
-		$ar_path   = explode('/', $url_path);
-		$base_path = $ar_path[1];
-		#if($base_path===WEB_DISPATCH_DIR) {
-		#	$base_links = '/'.$base_path.'/';
-		#}else{
-		#	$base_links = '/'.$base_path.'/'.WEB_DISPATCH_DIR.'/';
-		#}
-
-		$base_links = '/'.$base_path.'/';
-
-		return $base_links;		
-	}//end get_base_links
-
-
-	/**
-	* GET_CLIENT_IP
-	* Function to get the client IP address
-	*/
-	public static function get_client_ip() {
-		$ipaddress = '';
-		if (isset($_SERVER['HTTP_CLIENT_IP']))
-			$ipaddress = $_SERVER['HTTP_CLIENT_IP'];
-		else if(isset($_SERVER['HTTP_X_FORWARDED_FOR']))
-			$ipaddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
-		else if(isset($_SERVER['HTTP_X_FORWARDED']))
-			$ipaddress = $_SERVER['HTTP_X_FORWARDED'];
-		else if(isset($_SERVER['HTTP_FORWARDED_FOR']))
-			$ipaddress = $_SERVER['HTTP_FORWARDED_FOR'];
-		else if(isset($_SERVER['HTTP_FORWARDED']))
-			$ipaddress = $_SERVER['HTTP_FORWARDED'];
-		else if(isset($_SERVER['REMOTE_ADDR']))
-			$ipaddress = $_SERVER['REMOTE_ADDR'];
-		else
-			$ipaddress = 'UNKNOWN';
-		
-		return $ipaddress;
-	}//end get_client_ip
-
-	
 
 }//end common
 
@@ -520,13 +424,5 @@ function lang2iso3($lang) {
 }//end lang2iso3
 
 
-
-/**
-* ENCODEURICOMPONENT
-*/
-function encodeURIComponent($str) {
-	$revert = array('%21'=>'!', '%2A'=>'*', '%27'=>"'", '%28'=>'(', '%29'=>')');
-	return strtr(rawurlencode($str), $revert);
-}
 
 ?>

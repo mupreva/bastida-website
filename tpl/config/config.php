@@ -39,9 +39,6 @@ $environment = 'prod'; // pre , prod
 	// web_app_dir
 		define('WEB_APP_DIR', 'web_app');
 
-	// web_dispatch_dir
-		define('WEB_DISPATCH_DIR', 'web');
-
 	// __web_template_web_
 		define('__WEB_TEMPLATE_WEB__' , __WEB_ROOT_WEB__  .'/tpl' );
 		define('__WEB_TEMPLATE_PATH__', __WEB_BASE_PATH__ .'/tpl');
@@ -134,9 +131,6 @@ define('SHOW_DEBUG', $SHOW_DEBUG);
 	define('WEB_MENU_TABLE', 		'ts_web_bastida');
 	define('WEB_MENU_SECTION_TIPO', 'wwwbastida1');
 	define('WEB_MENU_PARENT', 		'wwwbastida1_1');
-	define('WEB_HOME_PATH', 		'web');
-
-	define('WEB_MAP_PROVIDER_URL', '//server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}');
 
 	# Web template file json
 	define('WEB_TEMPLATE_MAP', __WEB_BASE_PATH__ .'/config/template_maps/'.WEB_ENTITY);
@@ -144,11 +138,6 @@ define('SHOW_DEBUG', $SHOW_DEBUG);
 
 	# web_path_map . run name map for url's path like redirect 'mon' to 'catalogo'
 	define('WEB_PATH_MAP',	[]);
-
-
-
-// breadcrumb
-	define('BUILD_BREADCRUMB', false);
 
 
 
@@ -214,11 +203,6 @@ define('SHOW_DEBUG', $SHOW_DEBUG);
 // suffix
 	define('CSS_SUFFIX', '');
 	define('JS_SUFFIX' , ''); // -min
-
-
-
-// safe images url
-	define('SAFE_IMAGES_URL', false);
 
 
 

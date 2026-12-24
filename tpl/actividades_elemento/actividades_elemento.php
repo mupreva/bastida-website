@@ -12,9 +12,7 @@ page::$css_ar_url[] = __WEB_TEMPLATE_WEB__ . '/assets/css/app.css';
 // js
 page::$js_ar_url[]    = __WEB_TEMPLATE_WEB__ . '/assets/lib/leaflet/leaflet.js';
 page::$js_ar_url[]    = __WEB_TEMPLATE_WEB__ . '/assets/lib/leaflet/markercluster/leaflet.markercluster.js';
-page::$js_ar_url[]    = __WEB_TEMPLATE_WEB__ . '/assets/lib/browser-report/browser-report-min.js';
 page::$js_ar_url[]    = __WEB_TEMPLATE_WEB__ . '/' . $cwd . '/js/biblio_row_fields' . JS_SUFFIX . '.js';
-page::$js_ar_url[]    = __WEB_TEMPLATE_WEB__ . '/' . $cwd . '/js/item_row' . JS_SUFFIX . '.js';
 page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/assets/js/app.js';
 
 

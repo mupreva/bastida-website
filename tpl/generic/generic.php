@@ -109,7 +109,7 @@
 	// actividades
 		$table  = 'actividades';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -122,7 +122,7 @@
 	// excavaciones
 		$table  = 'excavaciones';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -135,7 +135,7 @@
 	// catalogo
 		$table  = 'catalogo';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -148,7 +148,7 @@
 	// yacimientos
 		$table  = 'yacimientos';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -161,7 +161,7 @@
 	// contextos
 		$table  = 'contextos';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -174,7 +174,7 @@
 	// espacios
 		$table  = 'espacios';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -187,7 +187,7 @@
 	// tematicas
 		$table  = 'tematicas';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname==='temas' ? json_decode($item->value) : $acc;
+			return $item->colname==='temas' ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -200,7 +200,7 @@
 	// publicaciones
 		$table  = 'publicaciones';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -213,7 +213,7 @@
 	// publicaciones_externas
 		$table  = 'publicaciones_externas';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -230,7 +230,7 @@
 			'digital_id', // contextos, actividades
 		];
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table, $ar_possible_columns) {
-			return in_array($item->colname, $ar_possible_columns) ? json_decode($item->value) : $acc;
+			return in_array($item->colname, $ar_possible_columns) ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -243,7 +243,7 @@
 	// galeria_ephemera
 		$table  = 'galeria_ephemera';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -256,7 +256,7 @@
 	// galeria_video
 		$table  = 'galeria_video';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[
@@ -269,7 +269,7 @@
 	// galeria_audio
 		$table  = 'galeria_audio';
 		$ar_section_id = array_reduce($template_map->{$mode}, function($acc, $item) use($table) {
-			return $item->colname===$table ? json_decode($item->value) : $acc;
+			return $item->colname===$table ? json_decode($item->value ?? '') : $acc;
 		});
 		if (!empty($ar_section_id)) {
 			$ar_calls[] = (object)[

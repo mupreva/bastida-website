@@ -78,7 +78,6 @@ class page {
 	* __CONSTRUCT
 	* @param object $reference_page
 	*	Used to avoid reload know setup data in portal resolutions, etc.
-	* @return bool true
 	*/
 	public function __construct( $reference_page=false ) {
 
@@ -99,7 +98,6 @@ class page {
 				$this->status = 'initied';
 			}
 
-		return true;
 	}//end __construct()
 
 
@@ -444,17 +442,6 @@ class page {
 
 
 	/**
-	* SANITIZE_HTML
-	* @return string $html
-	*/
-	public function sanitize_html( $html ) {
-
-		return $html;
-	}//end sanitize_html
-
-
-
-	/**
 	* GET_HEADER_LINKS
 	* @return string $html
 	*/
@@ -558,131 +545,6 @@ class page {
 
 		return $page_title;
 	}//end get_page_title
-
-
-
-	/**
-	* SET_PAGE_TITLE
-	* @return bool true
-	*/
-	public function set_page_title($title) {
-
-		$this->page_title = $title;
-
-		return true;
-	}//end set_page_title
-
-
-
-	/**
-	* GET_MENU_data
-	* @return
-	*/
-	public function get_menu_data( $parent ) {
-
-		#if ($this->row===false) {
-		#	return false;
-		#}
-		#$parent = $this->row->term_id;
-
-		# Search childrens
-		$ar_fields = array(
-			self::$web_fields_map->term_id,
-			self::$web_fields_map->term,
-			self::$web_fields_map->web_path,
-			self::$web_fields_map->title,
-			self::$web_fields_map->parent
-		);
-
-
-		# Sometimes parent is term_id. Unify search format here
-		$parent_search = strpos($parent, '["')===false ? '["'.$parent.'"]' : $parent;
-
-		$options = new stdClass();
-			$options->dedalo_get 	= 'records';
-			$options->lang 			= WEB_CURRENT_LANG_CODE;
-			$options->table 		= WEB_MENU_TABLE;
-			$options->ar_fields 	= $ar_fields;
-			#$options->sql_filter 	= "parent = '[\"{$parent}\"]'"; // ["mupreva2564_1"]
-			$options->sql_filter 	= "`parent` = '{$parent_search}'"; // ["mupreva2564_1"]
-			$options->order 		= 'norder ASC';
-
-		# Http request in php to the API
-		$data = json_web_data::get_data($options);
-			#dump($data, ' data ++ '.to_string($options));
-
-		$main_menu_data = (array)$data->result;
-		#$main_menu_data = reset($main_menu_data);
-			#dump($main_menu_data, ' main_menu_data ++ '.to_string());
-
-		$this->main_menu_data = $main_menu_data;
-
-		$this->menu_tree = self::get_menu_tree();
-		#$this->menu_tree = self::get_menu_tree_plain($parent);
-			#dump($this->menu_tree, ' $this->menu_tree ++ '.to_string());
-			#dump($main_menu_data, ' main_menu_data ++ '.to_string());
-
-		return $main_menu_data;
-	}//end get_menu_data
-
-
-
-	/**
-	* GET_MENU_TREE
-	* @return
-	*/
-	public static function get_menu_tree( $term_id=WEB_MENU_PARENT ) {
-
-		#static $ar_data;
-
-		# Search childrens
-		$ar_fields = array(
-			self::$web_fields_map->term_id,
-			self::$web_fields_map->term,
-			self::$web_fields_map->web_path,
-			self::$web_fields_map->title,
-			#self::$web_fields_map->parent,
-			self::$web_fields_map->childrens
-		);
-
-		# Sometimes parent is term_id. Unify search format here
-		$term_id_search = $term_id;
-
-		$options = new stdClass();
-			$options->dedalo_get 	= 'records';
-			$options->lang 			= WEB_CURRENT_LANG_CODE;
-			$options->table 		= WEB_MENU_TABLE;
-			$options->ar_fields 	= $ar_fields;
-			#$options->sql_filter 	= "parent = '[\"{$parent}\"]'"; // ["mupreva2564_1"]
-			$options->sql_filter 	= "term_id = '{$term_id_search}'"; // ["mupreva2564_1"]
-
-		# Http request in php to the API
-		$data = json_web_data::get_data($options);
-			#dump($data, ' data ++ '.to_string($options));
-
-		#$ar_data = (array)$data->result;
-
-		$ar_data = $data->result;
-		#dump($ar_data, ' ar_data ++ '.to_string());
-
-		foreach ((array)$data->result as $key => $value) {
-
-			$childrens = json_decode($value->childrens);
-			if (!empty($childrens)) {
-				if (!isset($ar_data[$key]->childrens_resolved)) $ar_data[$key]->childrens_resolved = array();
-				foreach ((array)$childrens as $locator) {
-					$current_term_id = $locator->section_tipo .'_'. $locator->section_id;
-					#dump($current_term_id, ' current_term_id ++ '.to_string());
-					$ar_data[$key]->childrens_resolved = array_merge($ar_data[$key]->childrens_resolved, self::get_menu_tree( $current_term_id) );
-				}
-				// Clean final array
-				unset($ar_data[$key]->childrens);
-			}
-		}
-		#dump($ar_data, ' ar_data ++ '.to_string());
-
-		return $ar_data;
-	}//end get_menu_tree
 
 
 
@@ -835,89 +697,6 @@ class page {
 
 		return $html;
 	}//end render_menu_tree_plain
-
-
-
-	/**
-	* GET_TEMPLATE_NAME
-	* @return string $template_name
-	*/
-	public static function get_template_name($web_path) {
-
-		$template_name = null;
-
-		// Modelo name
-		switch ($web_path) {
-			case null:
-				$template_name = 'error';
-				break;
-			case 'main_home':
-				$template_name = 'main_home';
-				break;
-			default:
-				$template_name = 'site_home';
-				break;
-		}
-		if(SHOW_DEBUG===true) {
-			#dump($template_name, ' template_name ++ '.to_string());
-		}
-
-
-		return $template_name;
-	}//end get_template_name
-
-
-
-	/**
-	* GET_BREADCRUMB
-	* @return
-	*/
-	public function get_breadcrumb() {
-
-		if (!isset($this->row->term_id)) {
-			return false;
-		}
-
-		$term_id = $this->row->term_id;
-
-		$ar_fields = array(
-			self::$web_fields_map->term_id,
-			self::$web_fields_map->term,
-			self::$web_fields_map->web_path,
-			self::$web_fields_map->title,
-			self::$web_fields_map->parent
-			#self::$web_fields_map->childrens
-		);
-
-		$options = new stdClass();
-			$options->dedalo_get 	= 'thesaurus_parents';
-			$options->term_id 		= $term_id;
-			$options->recursive 	= true;
-			$options->lang 			= WEB_CURRENT_LANG_CODE;
-			$options->ar_fields		= $ar_fields;
-			#$options->ar_fields = array('*');
-
-		# Http request in php to the API
-		$data = json_web_data::get_data($options);
-			#dump($data, ' data ++ '.to_string($options));
-
-		$breadcrumb = array_reverse($data->result);
-
-
-		$object = new stdClass();
-		foreach ($options->ar_fields as $key => $name) {
-			$object->{$name} = $this->row->{$name};
-		}
-
-		# Add self
-		$breadcrumb[] = $object;
-		if(SHOW_DEBUG===true) {
-			#dump($options->ar_fields, ' options->ar_fields ++ '.to_string($this->row));;
-		}
-
-
-		return $breadcrumb;
-	}//end get_breadcrumb
 
 
 
@@ -1148,7 +927,7 @@ class page {
 		$column_obj->offset 		= (int)$offset;
 
 
-		if ($value==='[]' || !$ar_value=json_decode($value)) {
+		if ($value==='[]' || !$ar_value=json_decode($value ?? '')) {
 			$column_obj->total_records  = 0;
 			return false;
 		}
@@ -1349,7 +1128,7 @@ class page {
 		$column_obj->offset 		= (int)$offset;
 
 
-		if ($value==='[]' || !$ar_value=json_decode($value)) {
+		if ($value==='[]' || !$ar_value=json_decode($value ?? '')) {
 			$column_obj->total_records  = 0;
 			return false;
 		}
@@ -1514,68 +1293,6 @@ class page {
 
 
 	/**
-	* CLEAN_TEMPLATE_MAP
-	* Used to remove unnecessary elements of the template object (values for example)
-	* for easy send as json data to triggers
-	* @return object $clean_template_map
-	*/
-	public function clean_template_map( $template_map ) {
-
-		$clean_template_map = new stdClass();
-		foreach ($template_map as $co_key => $co_value) {
-			if($co_key==='value') continue;
-
-			if($co_key==='list') {
-				$elements = array();
-				foreach ($template_map->{$co_key} as $colist_value) {
-					$element = new stdClass();
-					foreach ($colist_value as $_key => $_value) {
-						if($_key==='value') continue;
-						$element->{$_key} = $_value;
-					}
-					$elements[] = $element;
-				}
-				$clean_template_map->$co_key = $elements;
-			}else{
-				$clean_template_map->$co_key = $co_value;
-			}
-		}
-
-
-		return $clean_template_map;
-	}//end clean_template_map
-
-
-
-	/**
-	* GET_MENU_LINK
-	* Build normal link, but besides, check if link element exists in menu (childrens case) and in this case
-	* use the menu link instead default option
-	* Default option is tablename
-	* @return string $link
-	*/
-	public function get_menu_link($main_menu_data, $area_name, $table_name, $section_id) {
-
-		# Default link, using table name path
-		$link = __WEB_ROOT_WEB__ ."/$area_name/$table_name/$section_id";
-
-		# Try to find in menu data the target section
-		# $main_menu_data = $this->main_menu_data;
-		if($main_menu_data!==false) foreach ($main_menu_data as $obj_value) {
-			#dump($obj_value, ' obj_value ++ '.to_string());
-			if ($obj_value->term_id === WEB_MENU_SECTION_TIPO .'_'. $section_id) {
-				$link = __WEB_ROOT_WEB__ .'/'. $obj_value->web_path;
-				break;
-			}
-		}
-		#dump($main_menu_data, ' main_menu_data ++ '.to_string());
-
-		return $link;
-	}//end get_menu_link
-
-
-
-	/**
 	* GET_ELEMENT_FROM_TEMPLATE_MAP
 	* Try to extract the title value from de template received
 	* @return string $title
@@ -1701,74 +1418,6 @@ class page {
 	}//end set_template_from_table
 
 
-
-	/**
-	* GET_PAGINATION
-	* Call to class 'Pagination' to build pagination html
-	* @return string $html
-	*/
-	public static function get_pagination($search_data, $crumbs=null) {
-		$html = '';
-		#
-		# Pagination
-		# dump($search_data, ' search_data ++ '.to_string());
-		if(is_array($search_data)) $search_data = reset($search_data);
-		if ( isset($search_data->total) ) {
-
-			$viewed_records	= count($search_data->result);
-			$total_records	= isset($search_data->total) ? $search_data->total : $viewed_records;
-			$page_number	= $search_data->page_number;
-			$rows_per_page	= $search_data->rows_per_page;
-
-			if ($total_records > $viewed_records) {
-				# pagination is needed
-				include_once(__WEB_TEMPLATE_PATH__.'/lib/pagination/Pagination.class.php');
-				# instantiate with page and records as constructor parameters
-				$pagination = new Pagination($page_number, $total_records, $crumbs);
-				$pagination->setRPP($rows_per_page);
-				$markup 	= $pagination->parse();
-				$html .= "<div class=\"pagination_wrap\">$markup</div>";
-			}
-		}
-
-		return $html;
-	}//end get_pagination
-
-
-
-	/**
-	* GET_CHILDREN
-	*/
-	public static function get_children($term_id, $menu_elements, $recursive=false) {
-
-		// filter menu tree for parent $term_id (and include root parent when is $term_id)
-			$items = array_filter($menu_elements,function($item) use($term_id) {
-				return ($item->parent===$term_id); //  || ($term_id===WEB_MENU_PARENT && $item->term_id===WEB_MENU_PARENT)
-			});
-
-		// sort by norder asc
-			usort($items, function($a, $b){
-				return (int)$a->norder > (int)$b->norder;
-			});
-
-		// iterate items from filter
-			if ($recursive===true) {
-
-				foreach ($items as $menu_element) {
-
-					if (!empty($menu_element->childrens)) {
-
-						// recursion
-							$childrens = self::get_children($menu_element->term_id, $menu_elements, $recursive);
-
-							$items = array_merge($items, $childrens);
-					}
-				}
-			}
-
-
-		return $items;
-	}//end get_children
 
     protected function remove_accents($str) {
         $accents = [

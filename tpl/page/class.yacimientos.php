@@ -180,63 +180,6 @@ class yacimientos {
 
 
 	/**
-	* GET_RECORDS_FROM_TABLE
-	* @return array $sr_records
-	*//*
-	public static function get_records_from_table($table, $fields, $ar_section_id, $offset, $limit, $resolve_portals_custom=false) {
-		
-		$sql_filter = implode(' OR ', array_map(function($current_section_id){
-			return 'section_id=' . (int)$current_section_id;
-		}, $ar_section_id));
-
-		$options = new stdClass();
-			$options->dedalo_get 	= 'records';
-			$options->table 		= $table;					
-			$options->ar_fields 	= $fields;
-			$options->lang 			= WEB_CURRENT_LANG_CODE;
-			$options->sql_filter 	= $sql_filter;
-			$options->order 		= 'FIELD(`section_id`, '.implode(',', $ar_section_id).')';
-			$options->resolve_portals_custom = $resolve_portals_custom;
-	
-		$response = json_web_data::get_data($options);
-			dump($response, ' response ++ '.to_string());
-
-		$ar_records = $response->result;
-		
-		return $ar_records;
-	}//end get_records_from_table
-	*/
-
-
-	/**
-	* GET_PORTAL_DATA
-	* @return 
-	*//*
-	public static function get_portal_data($ar_section_id, $table, $ar_fields='*', $resolve_portals_custom=false) {
-
-		$filter = implode(' OR ', array_map(function($current_section_id){
-			return 'section_id=' . (int)$current_section_id;
-		}, $ar_section_id));
-		
-		$options = new stdClass();
-			$options->dedalo_get 			 = 'records';
-			$options->table 				 = $table;
-			$options->ar_fields 			 = $ar_fields;
-			$options->lang 					 = WEB_CURRENT_LANG_CODE;
-			$options->sql_filter 			 = $filter;
-			$options->order 				 = 'FIELD(`section_id`, '.implode(',', $ar_section_id).')';
-			$options->resolve_portals_custom = $resolve_portals_custom;
-			
-		$response = json_web_data::get_data($options);
-			#dump($response, ' response ++ '.to_string());
-
-		return $response;
-	}//end get_portal_data
-	*/
-
-
-
-	/**
 	* PARSE_ROW
 	* @return object
 	*/
@@ -263,7 +206,7 @@ class yacimientos {
 			case 'galeria_video':
 				$row->table = $table;
 				$row->video = isset($row->video_id[0]->audiovisual) ? __WEB_BASE_URL__ . $row->video_id[0]->audiovisual : null;
-				$row->image = str_replace(['/404/','.mp4'], ['/posterframe/','.jpg'], $row->video);
+				$row->image = str_replace(['/404/','.mp4'], ['/posterframe/','.jpg'], $row->video ?? '');
 				unset($row->video_id);
 				break;
 			case 'galeria_audio':
@@ -291,9 +234,9 @@ class yacimientos {
 				$row->table = $table;
 				$row->image = (isset($row->galeria_digital[0]) && isset($row->galeria_digital[0]->imagen_identificativa_id[0]->imagen)) ? __WEB_BASE_URL__ . $row->galeria_digital[0]->imagen_identificativa_id[0]->imagen : null;
 				unset($row->galeria_digital);
-				if (strpos($row->abstract, '</p>')!==false) {
+				if (strpos($row->abstract ?? '', '</p>')!==false) {
 					$row->abstract = substr($row->abstract, 0 ,strpos($row->abstract, '</p>')+4);
-				}elseif (strpos($row->abstract, '<br>')!==false) {
+				}elseif (strpos($row->abstract ?? '', '<br>')!==false) {
 					$row->abstract = substr($row->abstract, 0 ,strpos($row->abstract, '<br>')+4);
 				}				
 				break;	
@@ -311,29 +254,6 @@ class yacimientos {
 	
 		return $result;
 	}//end parse_row
-
-
-
-	/**
-	* GET_TEMAS_CHILDREN
-	* @return 
-	*/
-	public static function get_temas_children($parent_section_id) {
-		
-		$table = 'tematicas';
-
-		$options = new stdClass();
-			$options->dedalo_get 	= 'records';
-			$options->table 		= $table;
-			$options->ar_fields 	= '*'; // [$galeria->target->colname]
-			$options->lang 			= WEB_CURRENT_LANG_CODE;
-			$options->sql_filter 	= 'padre_id LIKE \'%"'.$parent_section_id.'"%\'';
-			#$options->resolve_portals_custom = $galeria->resolve_portals_custom;
-				#dump($options, ' options ++ '.to_string());
-			$response = json_web_data::get_data($options);
-				dump($response, ' response ++ '.to_string($parent_section_id));
-
-	}//end get_temas_children
 
 
 

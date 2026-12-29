@@ -133,55 +133,6 @@ class common {
 
 
 	/**
-	* SETVAR
-	*/
-	public static function setVar($name,$default=false) {
-		
-		$$name = $default; 
-		if(isset($_REQUEST["$name"])) {
-			
-			$$name = $_REQUEST["$name"];
-			
-		}else if(isset($GLOBALS["$name"])) {
-			
-			$$name = $GLOBALS["$name"];	
-		}
-
-		$$name = common::safe_xss($$name);
-		
-		return $$name ;
-	}//end setVar
-
-
-
-	/**
-	* SAFE_XSS
-	* @return mixed $value
-	*/
-	public static function safe_xss($value) {
-
-		if (is_string($value)) {
-			$value = strip_tags($value,'<br><strong><em>');
-			$value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-		}	
-
-		return $value;
-	}//end safe_xss
-
-
-
-	/**
-	* GENERATE_URL
-	* @return 
-	*/
-	public static function generate_url($string) {
-		
-		return urlencode($string);
-	}//end generate_url
-
-
-
-	/**
 	* VALIDATE_AREA_NAME
 	* @return bool
 	*/
@@ -198,106 +149,6 @@ class common {
 	}//end validate_area_name
 
 
-
-	/**
-	* DATE_TO_OBJECT
-	* Get date info in current lang (day of week etc.)
-	* @param object $request_options
-	* @return object $date_obj
-	*/
-	public static function date_to_object($request_options) {
-		
-
-		$options = new stdClass();
-			$options->date 		 = false; 
-			$options->lang 		 = WEB_CURRENT_LANG_CODE;
-			$options->set_locale = true;
-			foreach ($request_options as $key => $value) {if (property_exists($options, $key)) $options->$key = $value;}
-
-		if ($options->date===false) {
-			return false;
-		}
-		
-		if ($options->set_locale===true) {
-			switch ($options->lang) {
-				case 'lg-spa':
-					setlocale(LC_ALL, 'es_ES.utf8');	// For Linux
-					setlocale(LC_TIME, 'es_ES');
-					break;
-				case 'lg-vlca':
-					setlocale(LC_ALL, 'ca_ES.utf8');	// For Linux
-					setlocale(LC_TIME, 'ca_ES');
-					break;
-				default:
-					# code...
-					break;
-			}
-		}
-
-		# Parse date
-		$date_time = strtotime($options->date);		
-		
-		$date_obj = new stdClass();
-			$date_obj->day_name 		= utf8_encode(strftime("%A",$date_time)); // Optional: utf8_encode()
-			$date_obj->day_name_abb 	= utf8_encode(strftime("%a",$date_time));
-			$date_obj->day_of_week 		= utf8_encode(strftime('%u',$date_time));
-			$date_obj->day_of_month		= utf8_encode(strftime("%e",$date_time));
-			$date_obj->month_name 		= utf8_encode(strftime("%B",$date_time));
-			$date_obj->month_name_abb 	= utf8_encode(strftime("%b",$date_time));
-			$date_obj->year 			= utf8_encode(strftime("%Y",$date_time));
-			$date_obj->source 			= $options->date;
-
-		return $date_obj;
-	}//end date_to_object
-
-
-
-	/**
-	* GET_BASE_LINKS
-	* @return string $base_links
-	*/
-	public static function get_base_links() {
-		
-		$url_path  = pathinfo($_SERVER['PHP_SELF'], PATHINFO_DIRNAME);
-		$ar_path   = explode('/', $url_path);
-		$base_path = $ar_path[1];
-		#if($base_path===WEB_DISPATCH_DIR) {
-		#	$base_links = '/'.$base_path.'/';
-		#}else{
-		#	$base_links = '/'.$base_path.'/'.WEB_DISPATCH_DIR.'/';
-		#}
-
-		$base_links = '/'.$base_path.'/';
-
-		return $base_links;		
-	}//end get_base_links
-
-
-	/**
-	* GET_CLIENT_IP
-	* Function to get the client IP address
-	*/
-	public static function get_client_ip() {
-		$ipaddress = '';
-		if (isset($_SERVER['HTTP_CLIENT_IP']))
-			$ipaddress = $_SERVER['HTTP_CLIENT_IP'];
-		else if(isset($_SERVER['HTTP_X_FORWARDED_FOR']))
-			$ipaddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
-		else if(isset($_SERVER['HTTP_X_FORWARDED']))
-			$ipaddress = $_SERVER['HTTP_X_FORWARDED'];
-		else if(isset($_SERVER['HTTP_FORWARDED_FOR']))
-			$ipaddress = $_SERVER['HTTP_FORWARDED_FOR'];
-		else if(isset($_SERVER['HTTP_FORWARDED']))
-			$ipaddress = $_SERVER['HTTP_FORWARDED'];
-		else if(isset($_SERVER['REMOTE_ADDR']))
-			$ipaddress = $_SERVER['REMOTE_ADDR'];
-		else
-			$ipaddress = 'UNKNOWN';
-		
-		return $ipaddress;
-	}//end get_client_ip
-
-	
 
 }//end common
 
@@ -573,30 +424,5 @@ function lang2iso3($lang) {
 }//end lang2iso3
 
 
-
-/**
-* ENCODEURICOMPONENT
-*/
-function encodeURIComponent($str) {
-	$revert = array('%21'=>'!', '%2A'=>'*', '%27'=>"'", '%28'=>'(', '%29'=>')');
-	return strtr(rawurlencode($str), $revert);
-}
-
-/**
- * ARRAY_FIND
- * Equivalent of javascript find
- */
-function array_find($xs, $f)
-{
-
-    if (is_array($xs)) {
-        foreach ($xs as $x) {
-            if (call_user_func($f, $x) === true)
-                return $x;
-        }
-    }
-
-    return null;
-}//end find
 
 ?>

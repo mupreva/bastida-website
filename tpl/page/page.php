@@ -3,11 +3,6 @@
 	include( dirname(__FILE__) . '/class.yacimientos.php' );
 
 
-	# base_links
-		$base_links = common::get_base_links();
-		define('BASE_LINKS', $base_links);
-
-
 	# breadcrumb
 		$this->breadcrumb = [];
 
@@ -34,7 +29,6 @@
 		page::$js_ar_url[] = __WEB_ROOT_WEB__ . '/' . WEB_APP_DIR . '/factory/form_factory.js';
 		page::$js_ar_url[] = __WEB_ROOT_WEB__ . '/' . WEB_APP_DIR . '/factory/list_factory.js';
 		page::$js_ar_url[] = __WEB_ROOT_WEB__ . '/' . WEB_APP_DIR . '/factory/map_factory.js';
-		page::$js_ar_url[] = __WEB_ROOT_WEB__ . '/' . WEB_APP_DIR . '/factory/tree_factory.js';
 		page::$js_ar_url[] = __WEB_ROOT_WEB__ . '/' . WEB_APP_DIR . '/factory/timeline_factory.js';
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/js/app_utils-min.js';
 		page::$js_ar_url[] = __WEB_TEMPLATE_WEB__ . '/page/js/page.js.php';
@@ -74,9 +68,9 @@
 					return $html;
 				}
 				
-				$term = stripos($menu_element->term, 'faqs')!==false
+				$term = stripos($menu_element->term ?? '', 'faqs')!==false
 					? $menu_element->term
-					: str_replace(' Bastida', '', $menu_element->term);			
+					: str_replace(' Bastida', '', $menu_element->term ?? '');			
 
 				$html .= PHP_EOL . '<li role="'.$menu_element->web_path.'">';
 				if ($menu_element->web_path==='' || $menu_element->web_path=== null) {
